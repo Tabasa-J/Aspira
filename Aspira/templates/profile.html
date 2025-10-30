@@ -22,7 +22,7 @@
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-4">
-                    <a href="/index.html" style="color: #d1d5db;" class="p-2 rounded-lg hover:bg-gray-700 transition-colors">
+                    <a href="{% url 'index' %}" style="color: #d1d5db;" class="p-2 rounded-lg hover:bg-gray-700 transition-colors">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                         </svg>
@@ -39,6 +39,12 @@
                         </div>
                     </div>
                 </div>
+                <a href="{% url 'logout' %}" class="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-semibold transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Logout
+                </a>
             </div>
         </div>
     </header>
@@ -53,7 +59,7 @@
                     <div class="text-center">
                         <div class="relative inline-block mb-4">
                             <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold">
-                                JD
+                                {{ user.username|slice:":2"|upper }}
                             </div>
                             <button class="absolute bottom-0 right-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
                                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,8 +67,8 @@
                                 </svg>
                             </button>
                         </div>
-                        <h2 style="color: #ffffff;" class="text-xl font-bold mb-1">John Doe</h2>
-                        <p style="color: #9ca3af;" class="text-sm mb-4">john.doe@example.com</p>
+                        <h2 style="color: #ffffff;" class="text-xl font-bold mb-1">{{ user.get_full_name|default:user.username }}</h2>
+                        <p style="color: #9ca3af;" class="text-sm mb-4">{{ user.email }}</p>
                         <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3);" class="px-3 py-2 rounded-lg inline-block">
                             <span style="color: #60a5fa;" class="text-sm font-semibold">✨ Premium Member</span>
                         </div>
@@ -129,7 +135,7 @@
                 </div>
             </div>
 
-            <!-- Main Content -->
+           <!-- Main Content -->
             <div class="lg:col-span-2">
                 <!-- Personal Information -->
                 <div style="background: rgba(31, 41, 55, 0.5); border-color: #374151;" class="glassmorphism border rounded-3xl p-6 mb-6 animate-fade-in-up delay-200">
@@ -142,28 +148,33 @@
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Full Name</label>
-                            <input type="text" value="John Doe" style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Username</label>
+                            <div style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border">{{ user.username }}</div>
                         </div>
                         <div>
                             <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Email Address</label>
-                            <input type="email" value="john.doe@example.com" style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border">{{ user.email }}</div>
                         </div>
                         <div>
-                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Phone Number</label>
-                            <input type="tel" value="+63 912 345 6789" style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Date Joined</label>
+                            <div style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border">{{ user.date_joined|date:"F j, Y" }}</div>
                         </div>
                         <div>
-                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Date of Birth</label>
-                            <input type="date" value="2000-01-15" style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Last Login</label>
+                            <div style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border">{{ user.last_login|date:"F j, Y" }}</div>
                         </div>
                         <div class="md:col-span-2">
-                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Bio</label>
-                            <textarea rows="3" placeholder="Tell us about yourself..." style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none">Computer Science student passionate about learning and self-improvement.</textarea>
+                            <label style="color: #9ca3af;" class="text-sm font-medium block mb-2">Account Status</label>
+                            <div style="background: rgba(55, 65, 81, 0.5); border-color: #4b5563; color: #ffffff;" class="w-full px-4 py-3 rounded-xl border flex items-center gap-2">
+                                {% if user.is_active %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Active</span>
+                                {% else %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Inactive</span>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
                 </div>
-
                 <!-- Account Settings -->
                 <div style="background: rgba(31, 41, 55, 0.5); border-color: #374151;" class="glassmorphism border rounded-3xl p-6 mb-6 animate-fade-in-up delay-300">
                     <h3 style="color: #ffffff;" class="text-xl font-bold mb-6">Account Settings</h3>
@@ -183,65 +194,57 @@
                                         <p style="color: #9ca3af;" class="text-sm">Update your password regularly</p>
                                     </div>
                                 </div>
-                                <button style="color: #60a5fa;" class="text-sm font-semibold hover:text-blue-300">Change</button>
+                                <a href="{% url 'change_password' %}" style="color: #60a5fa;" class="text-sm font-semibold hover:text-blue-300">Change</a>
                             </div>
                         </div>
 
                         <!-- Email Notifications -->
-                        <div style="background: rgba(55, 65, 81, 0.3);" class="p-4 rounded-xl">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                                        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                        </svg>
+                        <form method="post" action="{% url 'update_settings' %}" class="space-y-4">
+                            {% csrf_token %}
+                            <div style="background: rgba(55, 65, 81, 0.3);" class="p-4 rounded-xl">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p style="color: #ffffff;" class="font-semibold">Email Notifications</p>
+                                            <p style="color: #9ca3af;" class="text-sm">Receive updates via email</p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p style="color: #ffffff;" class="font-semibold">Email Notifications</p>
-                                        <p style="color: #9ca3af;" class="text-sm">Receive updates via email</p>
-                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" name="email_notifications" {% if profile.email_notifications %}checked{% endif %} class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
                                 </div>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" checked class="sr-only peer">
-                                    <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                                </label>
                             </div>
-                        </div>
-
-                        <!-- Two-Factor Authentication -->
-                        <div style="background: rgba(55, 65, 81, 0.3);" class="p-4 rounded-xl">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
-                                        <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <p style="color: #ffffff;" class="font-semibold">Two-Factor Authentication</p>
-                                        <p style="color: #9ca3af;" class="text-sm">Add extra security to your account</p>
-                                    </div>
-                                </div>
-                                <button style="color: #60a5fa;" class="text-sm font-semibold hover:text-blue-300">Enable</button>
-                            </div>
-                        </div>
+                        </form>
 
                         <!-- Language -->
                         <div style="background: rgba(55, 65, 81, 0.3);" class="p-4 rounded-xl">
-                            <div class="flex items-center justify-between">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
-                                        </svg>
+                            <form method="post" action="{% url 'update_settings' %}" class="space-y-4">
+                                {% csrf_token %}
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p style="color: #ffffff;" class="font-semibold">Language</p>
+                                            <p style="color: #9ca3af;" class="text-sm">Select your preferred language</p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p style="color: #ffffff;" class="font-semibold">Language</p>
-                                        <p style="color: #9ca3af;" class="text-sm">English (US)</p>
-                                    </div>
+                                    <select name="language" class="bg-gray-700 text-white rounded-lg px-3 py-2 text-sm">
+                                        {% for code, name in profile.LANGUAGE_CHOICES %}
+                                            <option value="{{ code }}" {% if profile.language == code %}selected{% endif %}>{{ name }}</option>
+                                        {% endfor %}
+                                    </select>
                                 </div>
-                                <button style="color: #60a5fa;" class="text-sm font-semibold hover:text-blue-300">Change</button>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -250,14 +253,15 @@
                 <div style="background: rgba(31, 41, 55, 0.5); border-color: #374151;" class="glassmorphism border rounded-3xl p-6 mb-6 animate-fade-in-up delay-400">
                     <h3 style="color: #ffffff;" class="text-xl font-bold mb-6">Preferences</h3>
                     
-                    <div class="space-y-4">
+                    <form method="post" action="{% url 'update_settings' %}" class="space-y-4">
+                        {% csrf_token %}
                         <div class="flex items-center justify-between p-4 rounded-xl" style="background: rgba(55, 65, 81, 0.3);">
                             <div>
                                 <p style="color: #ffffff;" class="font-semibold">Dark Mode</p>
                                 <p style="color: #9ca3af;" class="text-sm">Use dark theme across the app</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" checked class="sr-only peer">
+                                <input type="checkbox" name="dark_mode" {% if profile.dark_mode %}checked{% endif %} class="sr-only peer">
                                 <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                             </label>
                         </div>
@@ -268,7 +272,7 @@
                                 <p style="color: #9ca3af;" class="text-sm">Get reminded about your study sessions</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" checked class="sr-only peer">
+                                <input type="checkbox" name="study_reminders" {% if profile.study_reminders %}checked{% endif %} class="sr-only peer">
                                 <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                             </label>
                         </div>
@@ -279,7 +283,7 @@
                                 <p style="color: #9ca3af;" class="text-sm">Receive weekly progress summaries</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" checked class="sr-only peer">
+                                <input type="checkbox" name="weekly_reports" {% if profile.weekly_reports %}checked{% endif %} class="sr-only peer">
                                 <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                             </label>
                         </div>
@@ -290,41 +294,51 @@
                                 <p style="color: #9ca3af;" class="text-sm">Play sounds for notifications</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" class="sr-only peer">
+                                <input type="checkbox" name="sound_effects" {% if profile.sound_effects %}checked{% endif %} class="sr-only peer">
                                 <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                             </label>
                         </div>
-                    </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-xl text-sm font-semibold transition-colors">Save Preferences</button>
+                    </form>
                 </div>
 
                 <!-- Danger Zone -->
                 <div style="background: rgba(31, 41, 55, 0.5); border: 1px solid rgba(239, 68, 68, 0.3);" class="glassmorphism rounded-3xl p-6 animate-fade-in-up delay-500">
                     <h3 style="color: #f87171;" class="text-xl font-bold mb-4">Danger Zone</h3>
                     <div class="space-y-3">
-                        <button style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/20 transition-colors">
+                        <a href="{% url 'export_user_data' %}" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/20 transition-colors block">
                             <div class="flex items-center justify-between">
                                 <span>Export My Data</span>
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                                 </svg>
                             </div>
-                        </button>
-                        <button style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/20 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span>Deactivate Account</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
-                                </svg>
-                            </div>
-                        </button>
-                        <button style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/30 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <span>Delete Account Permanently</span>
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                </svg>
-                            </div>
-                        </button>
+                        </a>
+                        
+                        <form method="post" action="{% url 'deactivate_account' %}" onsubmit="return confirm('Are you sure you want to deactivate your account? You can reactivate it later by contacting support.')">
+                            {% csrf_token %}
+                            <button type="submit" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/20 transition-colors">
+                                <div class="flex items-center justify-between">
+                                    <span>Deactivate Account</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                                    </svg>
+                                </div>
+                            </button>
+                        </form>
+                        
+                        <form method="post" action="{% url 'delete_account' %}" onsubmit="return confirm('WARNING: This action cannot be undone. All your data will be permanently deleted. Are you absolutely sure?')">
+                            {% csrf_token %}
+                            <input type="hidden" name="confirm_delete" value="yes">
+                            <button type="submit" style="background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.5); color: #f87171;" class="w-full p-4 rounded-xl text-left font-semibold hover:bg-red-900/30 transition-colors">
+                                <div class="flex items-center justify-between">
+                                    <span>Delete Account Permanently</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </div>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

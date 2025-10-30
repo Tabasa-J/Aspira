@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Development Team</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #94a3b8;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .team-member {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(59, 130, 246, 0.3);
+            object-fit: cover;
+            display: block;
+        }
+
+        .name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .role {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            font-size: 1em;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav style="background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.1); position: fixed; top: 0; left: 0; right: 0; z-index: 50;">
+        <div style="max-width: 1280px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+            <!-- Logo -->
+            <a href="/" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+                <div style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); display: flex; align-items: center; justify-content: center;">
+                    <svg style="width: 24px; height: 24px; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <span style="font-size: 1.5rem; font-weight: bold; color: white;">Aspira</span>
+            </a>
+            
+            <!-- Go back to Home -->
+            <a href="/" style="color: #94a3b8; text-decoration: none; transition: color 0.3s; font-weight: 400;">Go back to Home</a>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 100px; max-width: 1200px; margin: 0 auto;">
+        
+        <header>
+            <h1>Meet Our Team</h1>
+            <p>The talented developers behind our success</p>
+        </header>
+
+        <div class="team-grid">
+            <!-- Developer 1 -->
+            <div class="team-member">
+                <img src="{% static 'images/john.jpg' %}" alt="Developer 1" class="avatar">
+                <div class="name">John Albert E. Tabasa</div>
+                <div class="role">Full Stack Developer</div>
+            </div>
+
+            <!-- Developer 2 -->
+            <div class="team-member">
+                <img src="{% static 'images/james.jpg' %}" alt="Developer 2" class="avatar">
+                <div class="name">James Ivan Jimenez</div>
+                <div class="role">Full Stack Developer</div>
+            </div>
+
+            <!-- Developer 3 -->
+            <div class="team-member">
+                <img src="{% static 'images/art.jpg' %}" alt="Developer 3" class="avatar">
+                <div class="name">Art Dakay</div>
+                <div class="role">Frontend Developer</div>
+            </div>
+
+            <!-- Developer 4 -->
+            <div class="team-member">
+                <img src="{% static 'images/ac.jpg' %}" alt="Developer 4" class="avatar">
+                <div class="name">Ace Smith Pinili</div>
+                <div class="role">UI/UX Designer</div>
+            </div>
+
+            <!-- Developer 5 -->
+            <div class="team-member">
+                <img src="{% static 'images/richbeth.jpg' %}" alt="Developer 5" class="avatar">
+                <div class="name">Richbeth Obingue</div>
+                <div class="role">UI/UX Designer</div>
+            </div>
+
+            <!-- Developer 6 -->
+            <div class="team-member">
+                <img src="{% static 'images/lucky.jpg' %}" alt="Developer 6" class="avatar">
+                <div class="name">Lucky Carredo</div>
+                <div class="role">Frontend Developer</div>
+            </div>
+
+            <!-- Developer 7 -->
+            <div class="team-member">
+                <img src="{% static 'images/joshua.jpg' %}" alt="Developer 7" class="avatar">
+                <div class="name">Joshua Flores</div>
+                <div class="role">Tester</div>
+            </div>
+
+            <!-- Developer 8 -->
+            <div class="team-member">
+                <img src="{% static 'images/patrick.jpg' %}" alt="Developer 8" class="avatar">
+                <div class="name">Patrick Anthony Fajardo</div>
+                <div class="role">Backend Developer</div>
+            </div>
+
+            <!-- Developer 9 -->
+            <div class="team-member">
+                <img src="{% static 'images/gil.jpg' %}" alt="Developer 9" class="avatar">
+                <div class="name">Gil Cabalida</div>
+                <div class="role">Tester</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ action }} Expense - Aspira</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+        
+        * { 
+            font-family: 'Outfit', sans-serif; 
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(5, 150, 105, 0.15) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+        
+        .glassmorphism { 
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+        }
+        
+        @keyframes fadeInUp { 
+            from { opacity: 0; transform: translateY(40px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .animate-fade-in-up { 
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; 
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 48px 14px 18px;
+            border-radius: 14px;
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            background: rgba(15, 23, 42, 0.6);
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 15px;
+        }
+        
+        .form-input::placeholder {
+            color: rgba(156, 163, 175, 0.5);
+        }
+        
+        .form-input:hover {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-1px);
+        }
+        
+        .form-input:focus {
+            background: rgba(15, 23, 42, 0.95);
+            border-color: rgba(16, 185, 129, 1);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 12px 28px -8px rgba(16, 185, 129, 0.3);
+            outline: none;
+            transform: translateY(-2px);
+        }
+        
+        textarea.form-input {
+            padding: 14px 18px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        input[type="file"].form-input {
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+        
+        input[type="file"].form-input::file-selector-button {
+            padding: 8px 16px;
+            margin-right: 12px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        input[type="file"].form-input::file-selector-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        
+        .form-section {
+            position: relative;
+            padding: 36px;
+            border-radius: 20px;
+            border: 1.5px solid rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .form-section:hover {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 12px 32px -8px rgba(16, 185, 129, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .form-section-title {
+            position: absolute;
+            top: -14px;
+            left: 28px;
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+        }
+        
+        .required-star {
+            margin-left: 4px;
+            color: #f472b6;
+            font-weight: 800;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .input-icon svg {
+            width: 20px;
+            height: 20px;
+            color: rgba(148, 163, 184, 0.6);
+            transition: all 0.3s ease;
+        }
+        
+        .input-wrapper:focus-within .input-icon svg {
+            color: #10b981;
+            transform: scale(1.15);
+        }
+        
+        .field-group {
+            transition: all 0.3s ease;
+        }
+        
+        .field-group:hover .form-label {
+            color: #6ee7b7;
+            transform: translateX(2px);
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.7) sepia(1) saturate(3) hue-rotate(100deg);
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator:hover,
+        input[type="time"]::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+        
+        .btn-primary {
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            color: white;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.6), 0 0 60px rgba(5, 150, 105, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #e2e8f0;
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(71, 85, 105, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.9);
+            border-color: rgba(16, 185, 129, 0.6);
+            color: white;
+            transform: translateX(-4px);
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+            border-bottom: 1px solid rgba(71, 85, 105, 0.4);
+        }
+        
+        .error-message {
+            margin-top: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 3px solid #ef4444;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .amount-input {
+            padding-left: 38px !important;
+        }
+        
+        .dollar-sign {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6ee7b7;
+            font-weight: 700;
+            font-size: 16px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen transition-colors duration-300">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glassmorphism header-gradient">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'expense_list' %}" class="group p-2.5 rounded-xl hover:bg-white/10 transition-all duration-300">
+                        <svg class="w-6 h-6 text-gray-300 group-hover:text-white transform group-hover:-translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </a>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-white">{{ action }} Expense</h1>
+                            <p class="text-sm text-gray-400">Track your spending</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-10">
+        <form method="post" enctype="multipart/form-data" class="glassmorphism rounded-3xl p-10 animate-fade-in-up shadow-2xl" style="background: rgba(31, 41, 55, 0.5); border: 2px solid rgba(71, 85, 105, 0.3);">
+            {% csrf_token %}
+            
+            <!-- Expense Details Section -->
+            <div class="form-section mb-8">
+                <span class="form-section-title">💰 Expense Details</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+                    <!-- Title -->
+                    <div class="md:col-span-2 field-group">
+                        <label for="{{ form.title.id_for_label }}" class="form-label">
+                            Expense Title
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            {{ form.title }}
+                            <div class="input-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        {% if form.title.errors %}
+                        <p class="error-message">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            {{ form.title.errors.0 }}
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="field-group">
+                        <label for="{{ form.amount.id_for_label }}" class="form-label">
+                            Amount
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="dollar-sign">₱</span>
+                            {{ form.amount }}
+                        </div>
+                        {% if form.amount.errors %}
+                        <p class="error-message">{{ form.amount.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Category -->
+                    <div class="field-group">
+                        <label for="{{ form.category.id_for_label }}" class="form-label">
+                            Category
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            {{ form.category }}
+                            <div class="input-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        {% if form.category.errors %}
+                        <p class="error-message">{{ form.category.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Date -->
+                    <div class="field-group">
+                        <label for="{{ form.date.id_for_label }}" class="form-label">
+                            Date
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            {{ form.date }}
+                            <div class="input-icon">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        {% if form.date.errors %}
+                        <p class="error-message">{{ form.date.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Receipt Image -->
+                    <div class="field-group">
+                        <label for="{{ form.receipt_image.id_for_label }}" class="form-label">
+                            Receipt Image
+                        </label>
+                        <div class="input-wrapper">
+                            {{ form.receipt_image }}
+                        </div>
+                        {% if form.receipt_image.errors %}
+                        <p class="error-message">{{ form.receipt_image.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="md:col-span-2 field-group">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">Additional Notes</label>
+                        <div class="input-wrapper">
+                            {{ form.description }}
+                        </div>
+                        {% if form.description.errors %}
+                        <p class="error-message">{{ form.description.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+                <a href="{% url 'expense_list' %}" class="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                    </svg>
+                    <span>Cancel</span>
+                </a>
+                <button type="submit" class="btn-primary w-full sm:w-auto flex items-center justify-center gap-2 group">
+                    <span>{{ action }} Expense</span>
+                    <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        // Add form input styling
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            if (!input.classList.contains('form-input')) {
+                input.classList.add('form-input');
+            }
+            
+            // Add special class for amount input
+            if (input.id && input.id.includes('amount')) {
+                input.classList.add('amount-input');
+            }
+        });
+
+        // Set default date to today if it's a new expense
+        const dateInput = document.querySelector('input[type="date"]');
+        if (dateInput && !dateInput.value) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+    </script>
+</body>
+</html>
